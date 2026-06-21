@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Desenvolvimento Web — Site Simples</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Desenvolvimento Web</h1>
+      <nav>
+        <button class="tool-btn" data-tool="html">HTML</button>
+        <button class="tool-btn" data-tool="css">CSS</button>
+        <button class="tool-btn" data-tool="js">JavaScript</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <h2>Bem-vindo</h2>
+        <p>Introdução rápida ao desenvolvimento web: aprenda HTML, CSS e JavaScript para criar sites e aplicações.</p>
+      </section>
+
+      <section id="tecnologias" class="card">
+        <h3>Tecnologias básicas</h3>
+        <ul>
+          <li><strong>HTML</strong> — estrutura do conteúdo.</li>
+          <li><strong>CSS</strong> — aparência e layout.</li>
+          <li><strong>JavaScript</strong> — interatividade e lógica.</li>
+        </ul>
+
+        <div class="tech-buttons">
+          <button class="tool-btn" data-tool="html">HTML</button>
+          <button class="tool-btn" data-tool="css">CSS</button>
+          <button class="tool-btn" data-tool="js">JavaScript</button>
+        </div>
+      </section>
+
+      <section id="dicas" class="card">
+        <h3>Dicas rápidas</h3>
+        <ol>
+          <li>Comece com projetos pequenos.</li>
+          <li>Pratique acessibilidade e responsividade.</li>
+          <li>Use ferramentas de desenvolvedor no navegador.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <small>&copy; <span id="year"></span>  Experiência Criativa — 1° Período</small>
+    </footer>
+  </div>
+
+  <!-- cards informativos (inseridos no final do body, ocultos por padrão) -->
+  <div id="info-html" class="info-card" aria-hidden="true">
+    <button class="close-card" aria-label="Fechar">×</button>
+    <div class="content">
+      <h3>HTML</h3>
+      <p>HTML (HyperText Markup Language) é a linguagem de marcação usada para estruturar conteúdo na web. Use tags semânticas para melhorar acessibilidade e SEO.</p>
+      <pre>&lt;header&gt;&lt;h1&gt;Título&lt;/h1&gt;&lt;/header&gt;</pre>
+    </div>
+  </div>
+
+  <div id="info-css" class="info-card" aria-hidden="true">
+    <button class="close-card" aria-label="Fechar">×</button>
+    <div class="content">
+      <h3>CSS</h3>
+      <p>CSS (Cascading Style Sheets) define aparência: cores, espaçamento e layout. Flexbox e Grid ajudam a criar layouts responsivos.</p>
+      <pre>body { display: flex; }</pre>
+    </div>
+  </div>
+
+  <div id="info-js" class="info-card" aria-hidden="true">
+    <button class="close-card" aria-label="Fechar">×</button>
+    <div class="content">
+      <h3>JavaScript</h3>
+      <p>JavaScript adiciona interatividade: manipulação do DOM, eventos e chamadas assíncronas. Mantenha o código modular e teste os comportamentos.</p>
+      <pre>document.querySelector('.tool-btn').addEventListener('click', () =&gt; { /* ... */ })</pre>
+    </div>
+  </div>
+</body>
+</html>

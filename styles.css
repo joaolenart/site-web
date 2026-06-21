@@ -1,0 +1,117 @@
+:root{
+  --bg:#f7fbff;
+  --card:#ffffff;
+  --accent:#0b5fff;
+  --muted:#6b7280;
+  --maxw:900px;
+  --radius:10px;
+  --gap:14px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:#0f172a;
+  display:flex;
+  justify-content:center;
+  padding:24px;
+}
+
+.container{
+  width:95%;
+  max-width:var(--maxw);
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+  gap:12px;
+}
+
+header h1{font-size:1.2rem;margin:0;}
+nav a{margin-left:12px;color:var(--muted);text-decoration:none;font-size:0.95rem;}
+nav a:hover{color:var(--accent);}
+
+.hero{
+  background:linear-gradient(180deg,rgba(255,255,255,0.95),#fff);
+  padding:18px;
+  border-radius:var(--radius);
+  box-shadow:0 6px 16px rgba(2,6,23,0.06);
+  margin-bottom:var(--gap);
+}
+
+.card{
+  background:var(--card);
+  padding:14px;
+  border-radius:var(--radius);
+  box-shadow:0 6px 14px rgba(2,6,23,0.04);
+  margin-bottom:12px;
+}
+
+h2,h3{margin:0 0 8px 0;}
+ul,ol{margin:0 0 0 18px;padding:0 0 8px 0;color:var(--muted)}
+form{display:flex;flex-direction:column;gap:8px;}
+input,textarea{padding:8px;border-radius:8px;border:1px solid #e6edf3;font-size:0.95rem;}
+button{background:var(--accent);color:white;padding:8px 12px;border:none;border-radius:8px;cursor:pointer;}
+button:disabled{opacity:0.6}
+.muted{color:var(--muted);font-size:0.95rem;margin-top:6px;}
+footer{margin-top:10px;color:var(--muted);text-align:center;font-size:0.9rem;}
+
+/* cards informativos: ocultos por padrão, exibidos quando recebem .active */
+.info-card{
+  display: none;              /* oculto por padrão */
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8,12,20,0.4); /* overlay */
+  z-index: 1200;
+  padding: 24px;
+}
+
+/* conteúdo central do card */
+.info-card .content{
+  width: 100%;
+  max-width: 720px;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(2,6,23,0.25);
+  position: relative;
+}
+
+/* quando ativo, torna o overlay visível (flex para centralizar) */
+.info-card.active{
+  display: flex;
+}
+
+/* botão fechar */
+.close-card{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+/* evita scroll do body quando um card está aberto */
+.no-scroll{
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* pequenos ajustes responsivos */
+@media (max-width:520px){
+  .info-card{ padding: 12px; }
+  .info-card .content{ padding: 16px; max-width: 100%; }
+  header{flex-direction:column;align-items:flex-start;gap:10px;}
+  nav a{margin-left:0;}
+}
